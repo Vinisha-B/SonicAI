@@ -1,0 +1,19 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/sonicai_data.json
+
+# Environment — NEVER push this
+backend/.env
+
+# Node
+frontend/node_modules/
+
+# Windows
+*.bat
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
