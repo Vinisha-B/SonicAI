@@ -185,31 +185,3 @@ Interview name: "lightweight online learning / implicit user signal."
 | GET | `/search?q=adele` | Search Spotify |
 | POST | `/feedback` | Send like/dislike `{"song_id":"x","action":"like"}` |
 | GET | `/feedback/summary` | All stored feedback |
-
----
-
-## Interview Q&A (practise these)
-
-**Q: What ML model did you use?**
-A: KNN — K Nearest Neighbours — with cosine similarity as the distance metric. Each song is a 7-dimensional feature vector from Spotify's audio analysis API. KNN finds the K songs whose vectors are closest to the seed song in angle.
-
-**Q: Why KNN and not a neural network?**
-A: KNN is interpretable, requires no training data from users, and works well with the high-quality features Spotify already provides. I can explain exactly why any song was recommended. Neural networks are a black box and need large datasets.
-
-**Q: Why cosine similarity?**
-A: It measures the angle between two vectors, not magnitude. Two acoustic songs — one quiet, one loud — have the same musical shape. Cosine calls them similar (small angle). Euclidean distance would call them far apart.
-
-**Q: How does MinMaxScaler help?**
-A: Tempo is 60–200 BPM while other features are 0–1. Without scaling, tempo would dominate the distance calculation. MinMaxScaler puts every feature on the same [0,1] scale so each feature contributes equally.
-
-**Q: How do you handle the cold start problem?**
-A: New users get context-based recommendations using Spotify's audio feature targets. No user history needed. Once they like/dislike songs, the feedback loop personalises future scores.
-
-**Q: How would you evaluate the model?**
-A: Precision@K — of the top K recommended songs, how many does the user actually play or like? Also track skip rate (immediate skip = bad recommendation). Collect implicit signals (play duration, replay count).
-
-**Q: How would you scale this to millions of users?**
-A: Replace in-memory feedback with PostgreSQL. Cache audio features so we don't call Spotify every request. Replace sklearn KNN with Faiss for million-scale approximate nearest neighbour search. Add a proper user table and store interaction history for collaborative filtering.
-
-**Q: What is your tech stack and why?**
-A: FastAPI for the backend — it gives automatic API docs, is async-ready, and is the modern Python API standard. React for the frontend because it is component-based and easy to update UI state. Spotify API for data because it provides free, production-quality audio features. scikit-learn because it is the industry standard ML library and every interviewer knows it.
